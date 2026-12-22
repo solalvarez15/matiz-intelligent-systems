@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Portfolio projects live as data in `src/data/projects.ts`; cards and the case modal render from it, so publishing a project is a data change (`status`, `image`, `caseStudy`), never new markup. Why: the owner adds projects often.
+- Site-wide contact details live in `src/data/site.ts`. Why: one place to update links.
+- Single dark theme: tokens are defined on `:root` in `src/styles.css` (no `.dark` block). Why: the design is dark-only.
