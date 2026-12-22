@@ -28,7 +28,17 @@ export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () 
           <StatusBadge tone={project.badgeTone}>{project.badge}</StatusBadge>
         </div>
 
-        <h3 className="mt-3 text-lg leading-snug font-bold sm:text-xl">{project.title}</h3>
+        {project.category && (
+          <p className="mt-3 w-fit text-xs font-semibold text-gradient">{project.category}</p>
+        )}
+        <h3
+          className={cn(
+            "text-lg leading-snug font-bold sm:text-xl",
+            project.category ? "mt-1" : "mt-3",
+          )}
+        >
+          {project.title}
+        </h3>
 
         {active && project.problem && project.solution ? (
           <dl className="mt-4 space-y-3 text-sm leading-relaxed">

@@ -20,11 +20,29 @@ export function ProjectModal({ project, onClose }: { project: Project | null; on
                 {project.title}
               </DialogTitle>
               <DialogDescription className="mt-1 text-sm text-muted-foreground">
-                {project.client}
+                {project.category ? `${project.client} · ${project.category}` : project.client}
               </DialogDescription>
             </div>
 
             <ProjectVisual project={project} className="mt-5" />
+
+            {project.gallery && project.gallery.length > 0 && (
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                {project.gallery.map((shot) => (
+                  <li
+                    key={shot.src}
+                    className="aspect-3/2 overflow-hidden rounded-xl border border-border bg-background"
+                  >
+                    <img
+                      src={shot.src}
+                      alt={shot.alt}
+                      loading="lazy"
+                      className="size-full object-cover object-top"
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <div className="mt-6 space-y-6 text-sm leading-relaxed">
               <section>

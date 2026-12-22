@@ -1,6 +1,9 @@
 import type { LucideIcon } from "lucide-react";
-import { Map, Package } from "lucide-react";
 
+import gestionAlmacen from "@/assets/gestion-almacen.svg.asset.json";
+import promarFormulario from "@/assets/promar-formulario.png.asset.json";
+import promarPanel from "@/assets/promar-panel.png.asset.json";
+import promarPlanilla from "@/assets/promar-planilla.png.asset.json";
 import radarWorkflow from "@/assets/radar-workflow.jpeg.asset.json";
 import reservasPanel from "@/assets/reservas-panel.jpeg.asset.json";
 
@@ -26,12 +29,16 @@ export interface Project {
   status: ProjectStatus;
   badge: string;
   badgeTone: BadgeTone;
+  /** Categoría del proyecto (opcional), se muestra sobre el título. */
+  category?: string;
   /** Descripción breve (se muestra en tarjetas "upcoming" o sin problema/solución). */
   description: string;
   problem?: string;
   solution?: string;
   stack: string[];
   image?: { src: string; alt: string; fit?: "cover" | "contain" };
+  /** Capturas extra que se muestran solo en el modal del caso. */
+  gallery?: { src: string; alt: string }[];
   /** Ícono para el espacio visual mientras no haya imagen. */
   icon?: LucideIcon;
   caseStudy?: CaseStudy;
@@ -109,27 +116,102 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "stock",
-    title: "Sistema de Gestión de Stock e Inventario",
-    client: "Espacio reservado",
-    status: "upcoming",
-    badge: "Próximamente",
-    badgeTone: "muted",
+    id: "turismo",
+    title: "Sistema de Gestión y Seguimiento de Consultas Turísticas",
+    client: "Promar Viajes y Turismo",
+    status: "published",
+    badge: "En producción",
+    badgeTone: "cyan",
+    category: "Automatización Comercial",
     description:
-      "Automatización de control de inventario, alertas de stock bajo y sincronización de movimientos en tiempo real.",
-    stack: [],
-    icon: Package,
+      "Carga centralizada de consultas, seguimiento por vendedor y tablero gerencial para una agencia de viajes.",
+    problem:
+      "Nula digitalización en la carga de consultas de futuros pasajeros y dispersión de datos provocada por distintas metodologías de trabajo entre vendedores, generando olvidos en el seguimiento.",
+    solution:
+      "Sistema integral que centraliza la carga mediante formulario Tally, vuelca los datos en una planilla matriz de Google Sheets sincronizada automáticamente con planillas individuales privadas por vendedor (permitiendo reasignaciones). Al cambiar el estado de la consulta (\"Pendiente\", \"En atención\", \"Presupuesto enviado\", \"Reserva Concretada\", etc.), se distribuye automáticamente en su pestaña correspondiente. Además, dispara recordatorios automáticos por Gmail a las 48 horas hábiles (8:00 AM) con opción de agendar en Google Calendar e incluye un Dashboard visual interactivo con métricas de conversión, destinos más consultados y alertas de vencimiento.",
+    stack: [
+      "Tally",
+      "Google Sheets",
+      "Google Apps Script",
+      "Gmail API",
+      "Google Calendar API",
+      "Dashboard Web",
+    ],
+    image: {
+      src: promarPanel.url,
+      alt: "Panel de gestión de consultas de Promar con consultas totales, reservas concretadas, conversión, vencidas y estados por color",
+    },
+    gallery: [
+      {
+        src: promarFormulario.url,
+        alt: "Formulario de carga de consultas con selección de vendedor",
+      },
+      {
+        src: promarPlanilla.url,
+        alt: "Planilla matriz en Google Sheets con pestañas por estado y selector de estado con colores",
+      },
+    ],
+    caseStudy: {
+      challenge:
+        "Unificar el proceso comercial de una agencia de viajes preservando la atención humana personalizada, pero eliminando la pérdida de registros y la falta de visibilidad gerencial sobre el rendimiento de cada vendedor.",
+      architecture: [
+        "Entrada de datos vía Tally.",
+        "Planilla matriz central (8 pestañas por estado).",
+        "Sincronización y permisos aislados por vendedor vía Google Apps Script.",
+        "Triggers de tiempo (48 hs hábiles) para alertas en Gmail y Google Calendar.",
+        "Dashboard de control gerencial.",
+      ],
+      impact: [
+        "Centralización total de la cartera de consultas.",
+        "Trazabilidad completa por vendedor.",
+        "Eliminación de seguimientos olvidados gracias a alertas automáticas.",
+        "Visibilidad en tiempo real de la tasa de conversión y destinos demandados.",
+      ],
+    },
   },
   {
-    id: "turismo",
-    title: "Automatización para Agencia de Turismo",
-    client: "Espacio reservado",
-    status: "upcoming",
-    badge: "Próximamente",
-    badgeTone: "muted",
+    id: "gestion-integral",
+    title: "Sistema Web de Gestión Integral — Punto de Venta, Stock y Finanzas",
+    client: "Volver a Nacer - Almacén Natural",
+    status: "published",
+    badge: "En producción",
+    badgeTone: "cyan",
+    category: "Web App a Medida",
     description:
-      "Flujo inteligente para gestión de consultas de paquetes, armado de presupuestos rápidos y seguimiento automatizado de reservas.",
-    stack: [],
-    icon: Map,
+      "Aplicación web de punto de venta, stock y finanzas sobre Google Sheets, con modo sin conexión.",
+    problem:
+      "Necesidad de controlar ventas con pagos mixtos, descuentos por volumen/granel, stock, cierres de caja, gastos y cuenta corriente de proveedores desde computadora o celular, sin pagar licencias mensuales de software y con un plan de contingencia ante cortes de internet.",
+    solution:
+      "Aplicación web completa construida sobre Google Sheets y Apps Script con acceso por roles (vista libre para ventas/cierre de caja y acceso protegido por PIN para dueñas en Stock, Gastos y Resumen). Incluye punto de venta (POS) con descuentos automáticos para productos a granel, cálculo de recargos/comisiones por medio de pago, cierre de caja diario con resumen listo para WhatsApp, control de stock con márgenes sugeridos, cuenta corriente de proveedores (boletas y pagos parciales), panel financiero mensual con matriz de rentabilidad de productos (Estrellas, Caballos de batalla, Rompecabezas, Perros), exportación a PDF y un módulo offline (Ventas_sin_internet.html) para seguir cobrando sin conexión y luego importar sin duplicados.",
+    stack: [
+      "Google Apps Script (Web App)",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Google Sheets (Base de Datos)",
+      "Exportación PDF",
+      "Modo Offline",
+    ],
+    image: {
+      // Ilustración provisoria: reemplazar por la captura real cuando esté.
+      src: gestionAlmacen.url,
+      alt: "Ilustración del sistema: pestañas Venta, Cierre, Stock, Gastos y prov. y Resumen, estado de caja y resultado económico frente a financiero",
+    },
+    caseStudy: {
+      challenge:
+        "Reemplazar planillas manuales complejas por una herramienta ágil, segura y de costo mensual cero que funcione tanto en el mostrador del local como en el celular de las dueñas, evitando errores en el cálculo de pagos mixtos y asegurando continuidad operativa sin internet.",
+      architecture: [
+        "Frontend web responsivo con autenticación por PIN (bloqueo temporal tras 5 intentos fallidos).",
+        "Backend en Google Apps Script con validaciones de integridad y anulaciones auditables (sin borrado físico de filas).",
+        "Base de datos estructurada en Google Sheets.",
+        "Archivo HTML local autónomo para contingencia offline.",
+      ],
+      impact: [
+        "Cero costo mensual de mantenimiento.",
+        "Trazabilidad total de cada venta y movimiento de stock.",
+        "Diferenciación clara entre resultado económico y financiero.",
+        "Reducción drástica del tiempo de cierre de caja diario.",
+      ],
+    },
   },
 ];
