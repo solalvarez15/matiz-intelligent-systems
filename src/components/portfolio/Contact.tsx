@@ -19,7 +19,7 @@ const empty: ContactValues = { name: "", email: "", process: "" };
 type Status = "idle" | "sending" | "sent" | "error";
 
 // Clave de https://web3forms.com (llega por correo a matiz.consultas@gmail.com)
-const WEB3FORMS_KEY = "PEGAR_CLAVE_ACA";
+const WEB3FORMS_KEY = "9c1ef352-0183-4698-9290-fa348e48c28f";
 
 // Aviso por correo. Si falla, la consulta igual queda guardada en la base de datos.
 async function notifyByEmail({ name, email, process }: ContactValues) {
