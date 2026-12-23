@@ -48,7 +48,7 @@ export const projects: Project[] = [
   {
     id: "reservas",
     title: "Sistema Inteligente de Reservas y Gestión de Consultas",
-    client: "Girlia / Matiz",
+    client: "MATIZ",
     status: "published",
     badge: "En producción",
     badgeTone: "cyan",
