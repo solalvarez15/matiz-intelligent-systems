@@ -23,8 +23,8 @@ export function Hero() {
         </span>
 
         <h1 className="mt-8 text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
-          Convierto tareas operativas repetitivas en{" "}
-          <span className="text-gradient">sistemas que trabajan solos</span>
+          Omptimizamos tareas operativas repetitivas en{" "}
+          <span className="text-gradient">sistemas personalizados</span>
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
