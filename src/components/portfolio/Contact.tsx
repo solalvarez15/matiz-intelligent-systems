@@ -18,6 +18,30 @@ import { cn } from "@/lib/utils";
 const empty: ContactValues = { name: "", email: "", process: "" };
 type Status = "idle" | "sending" | "sent" | "error";
 
+// Clave de https://web3forms.com (llega por correo a matiz.consultas@gmail.com)
+const WEB3FORMS_KEY = "PEGAR_CLAVE_ACA";
+
+// Aviso por correo. Si falla, la consulta igual queda guardada en la base de datos.
+async function notifyByEmail({ name, email, process }: ContactValues) {
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "Nueva consulta desde la web MATIZ",
+        name,
+        email,
+        message: process,
+      }),
+    });
+    const data = await res.json();
+    if (!data.success) console.error("No se pudo enviar el aviso:", data.message);
+  } catch (error) {
+    console.error("No se pudo enviar el aviso:", error);
+  }
+}
+
 export function Contact() {
   const id = useId();
   const [values, setValues] = useState<ContactValues>(empty);
@@ -27,11 +51,12 @@ export function Contact() {
   const submit = useServerFn(submitContact);
   const contactMutation = useMutation({
     mutationFn: submit,
-    onSuccess: (result) => {
+    onSuccess: (result, { data }) => {
       if (!result.ok) {
         setStatus("error");
         return;
       }
+      if (!data.trap) void notifyByEmail(data);
       setStatus("sent");
       setValues(empty);
       setTouched({});
