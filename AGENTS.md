@@ -33,3 +33,4 @@ use the editor.
 - Portfolio projects live as data in `src/data/projects.ts`; cards and the case modal render from it, so publishing a project is a data change (`status`, `image`, `caseStudy`), never new markup. Why: the owner adds projects often.
 - Site-wide contact details live in `src/data/site.ts`. Why: one place to update links.
 - Single dark theme: tokens are defined on `:root` in `src/styles.css` (no `.dark` block). Why: the design is dark-only.
+- Contact submissions persist in Lovable Cloud through a TanStack server function; success is shown only after the insert, with owner notification handled separately. Why: visitor enquiries must never be lost to a simulated send.

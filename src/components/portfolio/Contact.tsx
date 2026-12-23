@@ -1,3 +1,5 @@
+import { useMutation } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2, Mail, Send } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 
@@ -5,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { site } from "@/data/site";
+import { submitContact } from "@/lib/contact.functions";
 import {
   validateContact,
   type ContactErrors,
@@ -13,13 +16,29 @@ import {
 import { cn } from "@/lib/utils";
 
 const empty: ContactValues = { name: "", email: "", process: "" };
-type Status = "idle" | "sending" | "sent";
+type Status = "idle" | "sending" | "sent" | "error";
 
 export function Contact() {
   const id = useId();
   const [values, setValues] = useState<ContactValues>(empty);
   const [touched, setTouched] = useState<Partial<Record<keyof ContactValues, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [trap, setTrap] = useState("");
+  const submit = useServerFn(submitContact);
+  const contactMutation = useMutation({
+    mutationFn: submit,
+    onSuccess: (result) => {
+      if (!result.ok) {
+        setStatus("error");
+        return;
+      }
+      setStatus("sent");
+      setValues(empty);
+      setTouched({});
+      setTrap("");
+    },
+    onError: () => setStatus("error"),
+  });
 
   const errors: ContactErrors = validateContact(values);
   const show = (field: keyof ContactValues) => (touched[field] ? errors[field] : undefined);
@@ -46,12 +65,7 @@ export function Contact() {
     setTouched({ name: true, email: true, process: true });
     if (Object.keys(errors).length > 0) return;
     setStatus("sending");
-    // Envío simulado: todavía no se manda a ningún lado.
-    window.setTimeout(() => {
-      setStatus("sent");
-      setValues(empty);
-      setTouched({});
-    }, 1200);
+    contactMutation.mutate({ data: { ...values, trap } });
   }
 
   return (
@@ -117,6 +131,22 @@ export function Contact() {
             </div>
           ) : (
             <form onSubmit={onSubmit} noValidate className="space-y-5">
+              {status === "error" ? (
+                <p role="alert" className="rounded-xl border border-destructive/40 px-4 py-3 text-sm text-destructive">
+                  No pudimos guardar tu mensaje. Probá de nuevo o escribinos por email.
+                </p>
+              ) : null}
+              <div aria-hidden="true" className="absolute -left-[10000px] size-px overflow-hidden">
+                <Label htmlFor={`${id}-website`}>Sitio web</Label>
+                <Input
+                  id={`${id}-website`}
+                  name="website"
+                  value={trap}
+                  onChange={(e) => setTrap(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
               <div className="space-y-2">
                 <Label htmlFor={`${id}-name`}>Nombre</Label>
                 <Input {...field("name")} autoComplete="name" placeholder="Tu nombre" />
