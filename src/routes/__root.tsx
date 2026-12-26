@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MATIZ — Automatización con IA y desarrollo de sistemas" },
+      { title: "MATIZ — Automatización con IA y soluciones digitales" },
       { name: "description", content: "Portfolio de MATIZ: automatización de procesos con IA, flujos inteligentes y sistemas a medida para equipos y PyMEs." },
       { name: "author", content: "MATIZ" },
       { property: "og:title", content: "MATIZ — Automatización con IA y desarrollo de sistemas" },
