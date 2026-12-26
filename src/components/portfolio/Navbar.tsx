@@ -1,6 +1,7 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
+import matizSymbol from "@/assets/matiz-symbol.png.asset.json";
 import { site } from "@/data/site";
 
 const links = [
@@ -17,9 +18,14 @@ export function Navbar() {
       <nav className="glass mx-auto max-w-5xl rounded-2xl px-4 py-2.5 sm:px-5">
         <div className="flex items-center justify-between gap-4">
           <a href="#inicio" className="flex items-center gap-2.5 font-bold tracking-[0.18em]">
-            <span className="bg-gradient-accent grid size-7 place-items-center rounded-lg text-xs font-extrabold tracking-normal text-primary-foreground">
-              M
-            </span>
+            <img
+              src={matizSymbol.url}
+              alt=""
+              width={611}
+              height={390}
+              fetchPriority="high"
+              className="h-7 w-11 shrink-0 object-contain"
+            />
             {site.brand}
           </a>
 
