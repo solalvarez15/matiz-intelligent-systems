@@ -37,21 +37,5 @@ export const submitContact = createServerFn({ method: "POST" })
 
     if (error) return { ok: false as const };
 
-    // Los bots quedan registrados, pero no generan un correo.
-    if (data.trap) return { ok: true as const };
-
-    const { notifyOwner } = await import("@lovable.dev/email-js");
-    await notifyOwner(
-      {
-        subject: "Nueva consulta desde el portfolio de MATIZ",
-        text: Nombre y Apellido: ${data.name}\nEmail: ${data.email}\n\nProceso que quiere automatizar:\n${data.process},
-        replyTo: data.email,
-      },
-      {
-        apiKey: process.env["LOVABLE_API_KEY"],
-        idempotencyKey: contact-${id},
-      },
-    );
-
     return { ok: true as const };
   });
