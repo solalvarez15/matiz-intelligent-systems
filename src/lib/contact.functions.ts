@@ -44,7 +44,7 @@ export const submitContact = createServerFn({ method: "POST" })
     await notifyOwner(
       {
         subject: "Nueva consulta desde el portfolio de MATIZ",
-        text: `Nombre: ${data.name}\nEmail: ${data.email}\n\nProceso que quiere automatizar:\n${data.process}`,
+        text: `Nombre y apellido: ${data.name}\nEmail: ${data.email}\n\nProceso que quiere automatizar:\n${data.process}`,
         replyTo: data.email,
       },
       {
