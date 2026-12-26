@@ -51,12 +51,13 @@ export function Contact() {
   const submit = useServerFn(submitContact);
   const contactMutation = useMutation({
     mutationFn: submit,
-    onSuccess: (result, { data }) => {
+    onSuccess: (result, variables) => {
       if (!result.ok) {
         setStatus("error");
         return;
       }
-      if (!data.trap) void notifyByEmail(data);
+      const data = variables?.data as (ContactValues & { trap: string }) | undefined;
+      if (data && !data.trap) void notifyByEmail(data);
       setStatus("sent");
       setValues(empty);
       setTouched({});
