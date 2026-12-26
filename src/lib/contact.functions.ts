@@ -40,8 +40,6 @@ export const submitContact = createServerFn({ method: "POST" })
     // Los bots quedan registrados, pero no generan un correo.
     if (data.trap) return { ok: true as const };
 
-    const { notifyOwner } = await import("@lovable.dev/email-js");
-    await notifyOwner(
       {
         subject: "Nueva consulta desde el portfolio de MATIZ",
         text: `Nombre y apellido: ${data.name}\nEmail: ${data.email}\n\nProceso que quiere automatizar:\n${data.process}`,
